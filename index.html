@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>FitLife Pro Planner</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #f5f1e8;
+      color: #2b2b2b;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      background: #3b2f2f;
+      padding: 15px;
+      position: sticky;
+      top: 0;
+    }
+
+    .nav button {
+      background: #c8b6a6;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .page {
+      display: none;
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .active {
+      display: block;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      margin-top: 20px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      font-size: 16px;
+    }
+
+    .section {
+      background: #f1e9df;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .details {
+      display: none;
+      padding: 10px;
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid #eee;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .meal-box {
+      background: #f9f5ef;
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .preworkout {
+      background: #ffe8b3;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<div class="nav">
+  <button onclick="showPage('home')">🏠 Home</button>
+  <button onclick="showPage('planner')">📅 Dag</button>
+  <button onclick="showPage('training')">🏋️ Training</button>
+  <button onclick="showPage('food')">🥗 Voeding</button>
+  <button onclick="showPage('pre')">⚡ Pre-workout</button>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <h1>💪 FitLife Pro</h1>
+
+  <div class="card">
+    <h2 id="todayDate">📅 Vandaag</h2>
+    <p id="todayWorkout">Laden...</p>
+  </div>
+</div>
+
+<!-- PLANNER -->
+<div id="planner" class="page">
+  <h1>📅 Dag Schema</h1>
+
+  <div class="card">
+    <input type="date" id="date">
+    <button onclick="showDay()">Bekijk dag</button>
+
+    <div id="output"></div>
+  </div>
+</div>
+
+<!-- TRAINING -->
+<div id="training" class="page">
+  <h1>🏋️ Training</h1>
+
+  <div class="card">
+
+    <div class="section" onclick="toggle(this)">Chest</div>
+    <div class="details">
+      <ul>
+        <li>Smith bench press</li>
+        <li>Chest press</li>
+        <li>Pec deck</li>
+        <li>Incline bench press</li>
+      </ul>
+    </div>
+
+    <div class="section" onclick="toggle(this)">Biceps</div>
+    <div class="details">
+      <ul>
+        <li>Curls</li>
+        <li>Hammer curls</li>
+        <li>Cable curls</li>
+      </ul>
+    </div>
+
+    <div class="section" onclick="toggle(this)">Buikspieren</div>
+    <div class="details">
+      <ul>
+        <li>30 sit-ups</li>
+        <li>Plank 1 min</li>
+        <li>Mountain climbers</li>
+      </ul>
+    </div>
+
+    <div class="section" onclick="toggle(this)">Rug & Triceps</div>
+    <div class="details">
+      <ul>
+        <li>Lat pulldown</li>
+        <li>Seated row</li>
+        <li>Tricep pushdown</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOD -->
+<div id="food" class="page">
+  <h1>🥗 Voeding</h1>
+
+  <div class="card">
+
+    <h3>Ontbijt</h3>
+    <div class="meal-box">
+      Yoghurt + proteïne + fruit<br>
+      OF 2 boterhammen met mager beleg
+    </div>
+
+    <h3>Lunch</h3>
+    <div class="meal-box">
+      Volkoren brood + kip / ei / tonijn
+    </div>
+
+    <h3>Snacks</h3>
+    <div class="meal-box">
+      Banaan, noten, rijstwafels, proteïne shake
+    </div>
+
+    <h3>Avondeten</h3>
+    <div class="meal-box">
+      Mama maakt eten 😄 → focus op eiwit + groente
+    </div>
+
+  </div>
+</div>
+
+<!-- PRE -->
+<div id="pre" class="page">
+  <h1>⚡ Pre-workout</h1>
+
+  <div class="card">
+    <div class="preworkout">
+      <b>Opties:</b><br><br>
+      ⚡ Banaan + koffie<br>
+      ⚡ Yoghurt + fruit<br>
+      ⚡ Proteïne shake + rijstwafel
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(page){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(page).classList.add('active');
+}
+
+function toggle(el){
+  const next = el.nextElementSibling;
+  next.style.display = next.style.display === "block" ? "none" : "block";
+}
+
+/* DAG */
+const week = {
+  1: "Maandag: Chest / Biceps / Buikspieren",
+  2: "Dinsdag: Kickboksen + Buikspieren",
+  3: "Woensdag: Rug / Triceps + Buikspieren",
+  4: "Donderdag: Kickboksen + Buikspieren",
+  5: "Vrijdag: Chest / Benen / Biceps + Buikspieren",
+  6: "Zaterdag: Kickboksen OF Rug / Triceps",
+  0: "Zondag: Rust dag 😴"
+};
+
+function showDay(){
+  const date = document.getElementById("date").value;
+  if(!date) return alert("Kies een datum!");
+
+  const day = new Date(date).getDay();
+
+  document.getElementById("output").innerHTML = `
+    <div class="card">
+      <h2>${week[day]}</h2>
+      <p>Ga naar Training / Voeding tabs 👆</p>
+    </div>
+  `;
+}
+
+/* HOME TODAY */
+function setToday(){
+  const today = new Date();
+  const day = today.getDay();
+
+  document.getElementById("todayDate").innerText =
+    "📅 Vandaag is: " + today.toDateString();
+
+  document.getElementById("todayWorkout").innerText =
+    "🏋️ Training: " + week[day];
+}
+
+setToday();
+</script>
+
+</body>
+</html>
